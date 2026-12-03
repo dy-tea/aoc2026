@@ -13,7 +13,7 @@ fn main() {
 	}
 	mut occs := []KV{}
 	for k, v in occ {
-		occs << KV{k: k, v: v}
+		occs << KV{ k: k, v: v }
 	}
 	occs.sort(a.v > b.v)
 	println(occs[0].k.int() * occs[1].k.int() * occs[2].k.int())

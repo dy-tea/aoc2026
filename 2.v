@@ -2,11 +2,11 @@ import os
 
 fn run(line string) int {
 	pattern := {
-		`r`: 1,
-		`o`: 2,
-		`y`: 3,
-		`g`: 4,
-		`b`: 5,
+		`r`: 1
+		`o`: 2
+		`y`: 3
+		`g`: 4
+		`b`: 5
 		`v`: 6
 	}
 	mut pos := `r`
