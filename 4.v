@@ -1,63 +1,39 @@
 import os
 
-fn chunk(s string, z int) []string {
-	mut result := []string{}
-	mut sc := s.runes()
-	for sc.len > 0 {
-		mut it := ''
-		for _ in 0 .. z {
-			if sc.len == 0 {
-				break
-			}
-			it += sc.pop_left()
-		}
-		result << it
-	}
-	return result
-}
-
+@[direct_array_access]
 fn min_patt(line string) int {
-	mut sum := 0
-	ll := line.len
-	next_size: for size in 1 .. ll + 1 {
-		chunks := chunk(line, size)
-		cl := chunks.len
-		if cl == 1 {
-			// no smaller pattern than full line
-			sum += ll
-			break
-		}
-		// build patt
-		mut patt := chunks[0].runes()
-		for i in 1 .. cl {
-			for j, ch in chunks[i] {
-				if ch == `?` {
-					continue
-				}
-				if patt[j] == `?` && ch != `?` {
-					patt[j] = ch
-					continue
-				}
-				if patt[j] != ch {
-					continue next_size
-				}
-			}
-		}
-		// test patt
-		for chunk in chunks {
-			for i, ch in chunk {
-				if patt[i] == `?` || ch == `?` {
-					continue
-				}
-				if patt[i] != ch {
-					continue next_size
-				}
-			}
-		}
-		sum += patt.len
-		break
+	n := line.len
+	if n == 0 {
+		return 0
 	}
-	return sum
+	mut patt := []u8{len: n}
+	for size in 1 .. n {
+		for j in 0 .. size {
+			patt[j] = line[j]
+		}
+		mut ok := true
+		mut j := 0
+		for i in size .. n {
+			ch := line[i]
+			p := patt[j]
+			if ch != `?` {
+				if p == `?` {
+					patt[j] = ch
+				} else if p != ch {
+					ok = false
+					break
+				}
+			}
+			j++
+			if j == size {
+				j = 0
+			}
+		}
+		if ok {
+			return size
+		}
+	}
+	return n
 }
 
 fn main() {
