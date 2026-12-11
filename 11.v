@@ -58,7 +58,7 @@ for line in lines {
 				next << if e.pos < ins.y {
 					Event{ pos: ins.x + 1 - e.pos, delta: -e.delta }
 				} else {
-					Event{ pos: e.pos, delta: e.delta }
+					e
 				}
 			}
 			next << [Event{ pos: ins.y, delta: s }, Event{ pos: ins.x - ins.y + 1, delta: s }]
@@ -68,7 +68,7 @@ for line in lines {
 				next << if e.pos > ins.y {
 					Event{ pos: ins.x + 1 - e.pos, delta: -e.delta }
 				} else {
-					Event{ pos: e.pos, delta: e.delta }
+					e
 				}
 			}
 			next << [Event{ pos: ins.y + 1, delta: -s }, Event{ pos: ins.x - ins.y, delta: -s }]
