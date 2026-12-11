@@ -92,7 +92,9 @@ for line in lines {
 			next << [Event{ pos: ins.y + 1, delta: -s }, Event{ pos: ins.y + 1 + ins.x, delta: s }]
 		}
 	}
-	events = next.clone()
+	unsafe {
+		events = next
+	}
 }
 
 println(acc)
